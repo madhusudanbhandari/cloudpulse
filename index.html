@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CloudPulse</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050810;--surface:#0d1220;--card:#111827;--border:#1c2a42;--cyan:#00e5ff;--purple:#9d4edd;--green:#00f593;--amber:#ffb703;--text:#dde4f0;--muted:#4a5880;--mono:'JetBrains Mono',monospace;--body:'Syne',sans-serif}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px 64px}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
+.logo{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--cyan)}.logo span{color:var(--text)}
+.badge{font-family:var(--mono);font-size:11px;padding:5px 14px;border:1px solid var(--border);border-radius:999px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+
+.hero{padding:56px 0 40px;text-align:center}
+.hero-tag{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,6vw,60px);font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:16px;color:var(--muted);max-width:480px;margin:0 auto 28px;line-height:1.7}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.btn{font-family:var(--mono);font-size:13px;font-weight:700;padding:10px 20px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.cta{background:var(--cyan);color:#000;border-color:var(--cyan)}
+.btn.cta:hover{background:#00c8e0;color:#000}
+
+section{padding:44px 0;border-bottom:1px solid var(--border)}
+.sec-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:680px){.grid4{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.card-ico{font-size:20px;margin-bottom:10px}
+.card-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+.card-val{font-family:var(--mono);font-size:18px;font-weight:700}
+.card-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.cyan{color:var(--cyan)}.green{color:var(--green)}.amber{color:var(--amber)}
+
+.terminal{background:#030509;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.tbar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:7px}
+.td{width:12px;height:12px;border-radius:50%}
+.tr{background:#ff5f57}.ty{background:#ffbd2e}.tg{background:#28c840}
+.ttitle{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+.tbody{padding:18px;font-family:var(--mono);font-size:12px;min-height:150px;max-height:280px;overflow-y:auto;line-height:1.9}
+.tbody::-webkit-scrollbar{width:3px}
+.tbody::-webkit-scrollbar-thumb{background:var(--border)}
+.tp{color:var(--cyan)}.tc{color:var(--text)}.to{color:#5a6e9a}.ts{color:var(--green)}.te{color:#ff4d6d}
+.cursor{display:inline-block;width:8px;height:13px;background:var(--cyan);vertical-align:text-bottom;margin-left:2px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.api-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:680px){.grid3{grid-template-columns:1fr}}
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 18px;transition:border-color .2s,transform .2s}
+.dcard:hover{transform:translateY(-2px)}
+.dcard.vm:hover{border-color:var(--amber)}
+.dcard.cont:hover{border-color:var(--cyan)}
+.dcard.sl:hover{border-color:var(--purple)}
+.dico{font-size:34px;margin-bottom:12px}
+.dtitle{font-family:var(--mono);font-size:15px;font-weight:700;margin-bottom:8px}
+.ddesc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.tag.c{border-color:var(--cyan);color:var(--cyan)}.tag.a{border-color:var(--amber);color:var(--amber)}.tag.p{border-color:var(--purple);color:var(--purple)}.tag.g{border-color:var(--green);color:var(--green)}
+
+.chart-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
+.chart-title{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:18px}
+.brow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.blbl{font-family:var(--mono);font-size:12px;width:96px;flex-shrink:0}
+.btrack{flex:1;height:28px;background:var(--surface);border-radius:6px;overflow:hidden}
+.bfill{height:100%;border-radius:6px;width:0;display:flex;align-items:center;padding-left:10px;font-family:var(--mono);font-size:10px;font-weight:700;color:#000;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.bvm{background:linear-gradient(90deg,var(--amber),#fdd56a)}.bcont{background:linear-gradient(90deg,var(--cyan),#67e8f9)}.bsl{background:linear-gradient(90deg,var(--purple),#c084fc)}
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:600px){.cost-grid{grid-template-columns:1fr}}
+
+footer{padding:28px 0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
+footer strong{color:var(--cyan)}
+.spinner{display:inline-block;width:11px;height:11px;border:2px solid var(--border);border-top-color:var(--cyan);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav>
+  <div class="logo">Cloud<span>Pulse</span></div>
+  <div class="badge"><span class="dot"></span><span id="deploy-label">Detecting…</span></div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">London Metropolitan University · Cloud Assignment</div>
+  <h1>Managing <em>Cloud Resources</em><br>With Intelligence</h1>
+  <p>Live demo of VM, Container and Serverless deployments with autoscaling, metrics and cost optimisation.</p>
+  <div class="hero-btns">
+    <button class="btn cta" onclick="callAPI('/api/health')">🩺 Health Check</button>
+    <button class="btn" onclick="callAPI('/api/process')">⚙️ Run Process</button>
+    <button class="btn" onclick="callAPI('/api/info')">ℹ️ System Info</button>
+  </div>
+</div>
+
+<section>
+  <div class="sec-label">01 · Live Status</div>
+  <div class="grid4">
+    <div class="card"><div class="card-ico">💚</div><div class="card-lbl">Health</div><div class="card-val green" id="s-health">—</div><div class="card-sub" id="s-time">loading…</div></div>
+    <div class="card"><div class="card-ico">⚡</div><div class="card-lbl">Latency</div><div class="card-val cyan" id="s-latency">—</div><div class="card-sub">process endpoint</div></div>
+    <div class="card"><div class="card-ico">🖥️</div><div class="card-lbl">Hostname</div><div class="card-val" style="font-size:13px" id="s-host">—</div><div class="card-sub" id="s-os">—</div></div>
+    <div class="card"><div class="card-ico">🟢</div><div class="card-lbl">Runtime</div><div class="card-val amber" id="s-node">—</div><div class="card-sub" id="s-cpu">—</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">02 · API Terminal</div>
+  <div class="api-row">
+    <button class="btn" onclick="callAPI('/api/health')">🩺 /api/health</button>
+    <button class="btn" onclick="callAPI('/api/process')">⚙️ /api/process</button>
+    <button class="btn" onclick="callAPI('/api/info')">ℹ️ /api/info</button>
+    <button class="btn" onclick="clearTerm()">🗑 Clear</button>
+  </div>
+  <div class="terminal">
+    <div class="tbar"><div class="td tr"></div><div class="td ty"></div><div class="td tg"></div><div class="ttitle">cloudpulse — live api tester</div></div>
+    <div class="tbody" id="term">
+      <span class="tp">$ </span><span class="tc">CloudPulse API Terminal ready.</span><br>
+      <span class="to">Click any button above to test the endpoints…</span><br>
+      <span class="cursor"></span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">03 · Deployment Modes</div>
+  <div class="grid3">
+    <div class="dcard vm">
+      <div class="dico">🖥️</div>
+      <div class="dtitle amber">Virtual Machine</div>
+      <div class="ddesc">Deployed on AWS EC2 t2.micro using Terraform IaC. Auto Scaling Group adds instances when CPU exceeds 70%.</div>
+      <div class="tags"><span class="tag a">EC2</span><span class="tag a">Terraform</span><span class="tag">ASG</span><span class="tag">CloudWatch</span></div>
+    </div>
+    <div class="dcard cont">
+      <div class="dico">🐳</div>
+      <div class="dtitle cyan">Container</div>
+      <div class="ddesc">Dockerized and deployed on Kubernetes. Horizontal Pod Autoscaler scales from 2 to 10 pods under load.</div>
+      <div class="tags"><span class="tag c">Docker</span><span class="tag c">Kubernetes</span><span class="tag">HPA</span><span class="tag g">Portable</span></div>
+    </div>
+    <div class="dcard sl">
+      <div class="dico">⚡</div>
+      <div class="dtitle" style="color:var(--purple)">Serverless</div>
+      <div class="ddesc">AWS Lambda via API Gateway. Scales to thousands of concurrent executions. Pay per millisecond of use.</div>
+      <div class="tags"><span class="tag p">Lambda</span><span class="tag p">API Gateway</span><span class="tag g">Auto-scale</span><span class="tag">Pay-per-use</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">04 · Benchmark &amp; Cost</div>
+  <div class="chart-box">
+    <div class="chart-title">Typical /process latency by deployment type (lower = better)</div>
+    <div class="brow"><div class="blbl">🖥️ VM</div><div class="btrack"><div class="bfill bvm" data-w="65">~35ms</div></div></div>
+    <div class="brow"><div class="blbl">🐳 Container</div><div class="btrack"><div class="bfill bcont" data-w="50">~27ms</div></div></div>
+    <div class="brow"><div class="blbl">⚡ Serverless</div><div class="btrack"><div class="bfill bsl" data-w="85">~45ms (warm)</div></div></div>
+  </div>
+  <div class="cost-grid">
+    <div class="card"><div class="card-ico">💰</div><div class="card-lbl">VM Monthly</div><div class="card-val amber">~$8/mo</div><div class="card-sub">t2.micro always-on</div></div>
+    <div class="card"><div class="card-ico">💰</div><div class="card-lbl">Container</div><div class="card-val amber">~$12/mo</div><div class="card-sub">EKS small cluster</div></div>
+    <div class="card"><div class="card-ico">💸</div><div class="card-lbl">Serverless</div><div class="card-val green">~$0.02/mo</div><div class="card-sub">1M requests free</div></div>
+  </div>
+</section>
+
+<footer>
+  <strong>CloudPulse</strong> · London Metropolitan University · School of Computing &amp; Digital Media<br>
+  Managing Cloud Resources: Monitoring, Autoscaling &amp; Cost Optimisation
+</footer>
+
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', () => { loadStatus(); animateBars(); });
+
+async function loadStatus() {
+  try {
+    const h = await fetch('/api/health').then(r => r.json());
+    const i = await fetch('/api/info').then(r => r.json());
+    document.getElementById('s-health').textContent = h.status.toUpperCase();
+    document.getElementById('s-time').textContent   = 'at ' + new Date(h.timestamp).toLocaleTimeString();
+    document.getElementById('s-host').textContent   = h.hostname;
+    document.getElementById('s-node').textContent   = 'Node ' + h.node;
+    document.getElementById('s-os').textContent     = i.os + ' ' + i.os_release;
+    document.getElementById('s-cpu').textContent    = i.cpu_count + ' vCPUs';
+    document.getElementById('deploy-label').textContent = 'Running: ' + h.deployment;
+  } catch(e) {
+    document.getElementById('s-health').textContent = 'ERROR';
+    document.getElementById('deploy-label').textContent = 'Offline';
+  }
+}
+
+async function callAPI(ep) {
+  const term = document.getElementById('term');
+  const ts   = new Date().toLocaleTimeString();
+  term.querySelectorAll('.cursor').forEach(c => c.remove());
+  term.innerHTML += `<br><span class="tp">[${ts}] $ </span><span class="tc">GET ${ep}</span><br>`;
+  term.innerHTML += `<span id="spl"><span class="spinner"></span><span class="to"> waiting…</span></span>`;
+  term.scrollTop = term.scrollHeight;
+  const t0 = performance.now();
+  try {
+    const res  = await fetch(ep);
+    const data = await res.json();
+    const ms   = (performance.now() - t0).toFixed(1);
+    document.getElementById('spl')?.remove();
+    term.innerHTML += `<span class="ts">✓ ${res.status} OK  (${ms}ms)</span><br>`;
+    term.innerHTML += `<span class="to">${esc(JSON.stringify(data, null, 2))}</span><br>`;
+    if (ep === '/api/process') document.getElementById('s-latency').textContent = data.latency_ms + 'ms';
+  } catch(e) {
+    document.getElementById('spl')?.remove();
+    term.innerHTML += `<span class="te">✗ ${e.message}</span><br>`;
+  }
+  term.innerHTML += `<span class="cursor"></span>`;
+  term.scrollTop = term.scrollHeight;
+}
+
+function clearTerm() {
+  document.getElementById('term').innerHTML = '<span class="tp">$ </span><span class="tc">Terminal cleared.</span><br><span class="cursor"></span>';
+}
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function animateBars() {
+  document.querySelectorAll('.bfill').forEach(b => setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 500));
+}
+</script>
+</body>
+</html>
